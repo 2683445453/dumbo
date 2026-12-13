@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#142521">
+<meta name="description" content="在自然重新占领的布鲁克林，走过华盛顿街，看曼哈顿大桥的倒影。Three.js 实时交互风景。">
+<meta property="og:title" content="无人之夏 · DUMBO, Brooklyn">
+<meta property="og:type" content="website">
+<meta property="og:description" content="从空无一人的华盛顿街走到东河，穿过藤蔓和雨雾，飞越曼哈顿大桥。可自由漫游的 WebGL 城市风景。">
+<meta property="og:url" content="https://2683445453.github.io/dumbo/">
+<meta property="og:image" content="https://2683445453.github.io/dumbo/art/washington.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect rx='9' width='36' height='36' fill='%23162621'/%3E%3Ccircle cx='18' cy='14' r='7' fill='%23ffd28b'/%3E%3Cpath d='M4 29Q20 15 32 21M7 23Q14 21 23 30' stroke='%23eff1d9' fill='none' stroke-width='1.7'/%3E%3C/svg%3E">
+<title>无人之夏 · DUMBO, Brooklyn</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg id="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="mark" viewBox="0 0 56 56">
+      <circle cx="29.3" cy="16" r="9.35" fill="var(--sun)" stroke="none"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 37.7c7-7.6 14.8-9.2 21.9-5.7 8 3.9 16.5 4.4 25.6-.5M7 42.1c6.6-6.3 13.3-6.9 19-4.1 8.8 4.4 16.2 3.3 22-.1M14 45.5c5.4-2.8 9-1.4 13.2.4 4.1 1.7 9.3 1.2 12.7.2"/>
+        <path d="M3 30.6c6-.8 9.1-6 11.4-16.9 2 8.1 6.6 13.3 14.6 13.3 6.8 0 11.8-5.1 14.4-13 1.3 7.1 4.7 12.2 9.2 13.2M14.4 13v17.5M43.4 13v20.9M9 27.5v5.1M48.7 25v7M21.2 25v5.4M36.8 25v9"/>
+      </g>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.6M4.64 4.64l1.84 1.84M1.6 12h2.6M4.64 19.36l1.84-1.84M12 22.4v-2.6M19.36 19.36l-1.84-1.84M22.4 12h-2.6M19.36 4.64l-1.84 1.84"/></symbol>
+    <symbol id="gold" viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M6 16a6 6 0 1 1 12 0M12 3v3M4 7l2 2M20 7l-2 2M1 12l2 1M23 12l-2 1"/></symbol>
+    <symbol id="rain" viewBox="0 0 24 24"><path d="M6 15a4.5 4.5 0 0 1-.2-9A6.7 6.7 0 0 1 18.3 8a3.6 3.6 0 0 1-.8 7H16M9 13l-2 5M13 13l-3 8M16 17l-1 3"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="vol" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6.5v11M12 3v18M16.5 7v10M21 10v4"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M2.5 10v4M7 7v10M11.5 4v16M16 8v8M20.5 10v4M3 21 21 3"/></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M3.7 6.8H7l1.7-3h6.6l1.7 3h3.3a1.8 1.8 0 0 1 1.8 1.8V18a2 2 0 0 1-2 2H3.9a2 2 0 0 1-2-2V8.6a1.8 1.8 0 0 1 1.8-1.8Z"/><circle cx="12" cy="13" r="4.25"/><path d="M18.4 9.7h.4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></symbol>
+    <symbol id="prevIcon" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="nextIcon" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.4Q6 2.7 7.6 3.5L21 11q1.4 1 0 2L7.6 20.5Q6 21.3 6 19.6Z"/></symbol>
+    <symbol id="exitIcon" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="5" y="5" width="14" height="14" rx="1.4"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="3.1" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4.3 4v5.7H10M4.7 9A8.25 8.25 0 1 1 4 15"/></symbol>
+    <symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.45"/><path d="M9.23 9.14a2.85 2.85 0 1 1 4.5 2.34Q12 12.5 12 14m0 3.12v-.16"/></symbol>
+    <symbol id="hideIcon" viewBox="0 0 24 24"><path d="M9.3 5.9c.9-.3 1.8-.4 2.7-.4 5.8 0 10.3 6.5 10.3 6.5s-1.4 2.1-3.5 3.8M14.9 18.1c-.9.3-1.9.4-2.9.4C6.2 18.5 1.7 12 1.7 12s1.3-2.2 3.8-4M3 3l18 18M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/></symbol>
+  </defs>
+</svg>
+<canvas id="world" tabindex="0" aria-label="布鲁克林三维风景，拖动环视，滚轮移动，按问号键查看操作指南"></canvas>
+<div id="hud" hidden>
+  <header>
+    <div class="brand">
+      <svg class="emblem" aria-hidden="true"><use href="#mark"/></svg>
+      <div><h1>无人之夏</h1><small>DUMBO <i></i> BROOKLYN</small></div>
+    </div>
+    <nav class="settings" aria-label="光影与取景">
+      <div class="weather">
+        <button id="light" class="pill" aria-label="选择天气" aria-haspopup="true" aria-expanded="false" aria-controls="moods"><svg><use href="#sun"/></svg><span>晴昼</span><svg class="down"><use href="#chev"/></svg></button>
+        <div id="moods" class="glass" hidden>
+          <button data-mood="0" aria-pressed="true"><svg><use href="#sun"/></svg>晴昼</button>
+          <button data-mood="1" aria-pressed="false"><svg><use href="#gold"/></svg>夕照</button>
+          <button data-mood="2" aria-pressed="false"><svg><use href="#rain"/></svg>雨雾</button>
+        </div>
+      </div>
+      <i class="divider"></i>
+      <button id="sound" class="icon" aria-label="开启环境声" aria-pressed="false" data-hint="环境声 · M"><svg><use href="#silent"/></svg></button>
+      <button id="photo" class="icon" aria-label="保存照片" data-hint="保存照片 · P"><svg><use href="#cam"/></svg></button>
+      <button id="full" class="icon" aria-label="全屏" data-hint="全屏 · F"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <footer>
+    <div id="location">
+      <button id="gallery" aria-label="选择视角" aria-haspopup="dialog">
+        <span class="number"><b id="index">01</b><i></i>10</span>
+        <span class="place"><span><strong id="name">华盛顿街</strong><svg class="down"><use href="#chev"/></svg></span><small id="english">WASHINGTON STREET</small></span>
+      </button>
+      <div class="arrows">
+        <button id="prev" class="icon ring" aria-label="上一视角" data-hint="上一视角 · ←"><svg><use href="#prevIcon"/></svg></button>
+        <button id="next" class="icon ring" aria-label="下一视角" data-hint="下一视角 · →"><svg><use href="#nextIcon"/></svg></button>
+      </div>
+    </div>
+    <div class="center">
+      <button class="pill" id="tour" aria-label="电影巡游" aria-pressed="false"><svg><use href="#playIcon"/></svg><span>电影巡游</span></button>
+    </div>
+    <div class="utility">
+      <button id="reset" class="icon" aria-label="重置镜头" data-hint="重置镜头 · R"><svg><use href="#resetIcon"/></svg></button>
+      <button id="pause" class="icon" aria-label="暂停" data-hint="暂停 · 空格"><svg><use href="#pauseIcon"/></svg></button>
+      <button id="help" class="icon" aria-label="操作指南" aria-haspopup="dialog" data-hint="操作指南 · ?"><svg><use href="#helpIcon"/></svg></button>
+      <i class="divider"></i>
+      <button id="hide" class="icon" aria-label="隐藏界面" data-hint="隐藏界面 · H"><svg><use href="#hideIcon"/></svg></button>
+    </div>
+  </footer>
+  <div id="touch">
+    <div id="pad" aria-label="拖动方向摇杆"><i></i></div>
+    <div class="altitude">
+      <button class="icon ring" id="up" aria-label="上升"><svg class="up"><use href="#chev"/></svg></button>
+      <button class="icon ring" id="down" aria-label="下降"><svg><use href="#chev"/></svg></button>
+    </div>
+  </div>
+  <div id="intro"><span class="desktop">拖动环视　·　滚轮移动　·　W A S D 漫游</span><span class="mobile">拖动环视　·　摇杆移动　·　双指推拉</span></div>
+</div>
+<dialog id="views" class="glass" aria-labelledby="viewsTitle">
+  <button class="icon close" aria-label="关闭"><svg><use href="#closeIcon"/></svg></button>
+  <div class="kicker">FIELD NOTES　/　01 — 10</div>
+  <h2 id="viewsTitle">选择视角</h2>
+  <div id="cards"></div>
+</dialog>
+<dialog id="guide" class="glass" aria-labelledby="guideTitle">
+  <button class="icon close" aria-label="关闭"><svg><use href="#closeIcon"/></svg></button>
+  <div class="kicker">DUMBO　/　BROOKLYN</div>
+  <h2 id="guideTitle">自由漫游</h2>
+  <p>藤蔓翻过屋顶。沿华盛顿街往前，风里渐渐有了水声。</p>
+  <div class="notes desktop">
+    <div><span>环视 / 前后移动</span><em>拖动 / 滚轮</em></div>
+    <div><span>平移 / 升降 / 加速</span><em>W A S D　/　Q E　/　Shift</em></div>
+    <div><span>调整焦距</span><em>Alt ＋ 滚轮</em></div>
+    <div><span>选择视角 / 重置镜头</span><em>1 — 9、0　← →　/　R</em></div>
+    <div><span>电影巡游 / 暂停</span><em>C　/　空格</em></div>
+    <div><span>切换天气 / 环境声</span><em>T　/　M</em></div>
+    <div><span>保存照片 / 全屏 / 隐藏界面</span><em>P　/　F　/　H</em></div>
+  </div>
+  <div class="notes mobile">
+    <div><span>环视 / 移动</span><em>拖动画面 / 左侧摇杆</em></div>
+    <div><span>上升 / 下降</span><em>按住右侧箭头</em></div>
+    <div><span>前进 / 后退</span><em>双指张开 / 合拢</em></div>
+    <div><span>选择视角</span><em>轻触地点名称</em></div>
+    <div><span>恢复界面</span><em>轻触画面</em></div>
+  </div>
+  <div class="quality"><span>渲染精度</span><div><button data-detail="0">流畅</button><button data-detail="1">精细</button></div></div>
+  <p class="aside">拖动画面可接管巡游镜头。隐藏界面后，轻触画面即可恢复。</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="loading" role="status">
+  <svg class="emblem" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="title">无人之夏</div>
+  <small>DUMBO　·　BROOKLYN</small>
+  <div id="track"><i></i></div>
+  <p id="status">正在唤醒街区</p>
+</div>
+<noscript>需要在浏览器中启用 JavaScript 和 WebGL 2。</noscript>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+const fs=require('node:fs')
+const {chromium}=require('playwright-core')
+const {pathToFileURL}=require('node:url')
+const [name='ui',dim='1600x900',kind='desk',picks='']=process.argv.slice(2)
+const [width,height]=dim.split('x').map(Number)
+;(async()=>{
+ const b=await chromium.launch({channel:'msedge',args:['--ignore-gpu-blocklist','--enable-unsafe-swiftshader']})
+ try{
+  let mobile=kind==='phone'
+  const p=await b.newPage({viewport:{width,height},offline:true,hasTouch:mobile,isMobile:mobile,deviceScaleFactor:mobile?2:1})
+  p.on('console',m=>console.log(m.type(),m.text().slice(0,1400)))
+  p.on('pageerror',e=>console.log(e.stack))
+  let since=Date.now()
+  await p.goto(pathToFileURL('review/inspect.html').href)
+  await p.waitForFunction(()=>window.nav&&!document.getElementById('loading'),null,{timeout:22000})
+  console.log('Ready in',Date.now()-since,await p.evaluate(()=>getState()))
+  const snap=async s=>p.screenshot({path:'review/'+name+s+'.jpg',quality:95})
+  await snap('a')
+  await p.waitForTimeout(850)
+  await p.locator('#light').click()
+  await snap('b')
+  await p.locator('[data-mood="1"]').click()
+  await p.waitForTimeout(960)
+  await snap('c')
+  await p.locator('#gallery').click();await p.waitForTimeout(350);await snap('d')
+  await p.keyboard.press('Escape')
+  await p.locator('#help').click();await p.waitForTimeout(350);await snap('e')
+  await p.keyboard.press('Escape')
+  await p.evaluate(()=>changeWeather(0));await p.waitForTimeout(900)
+  await snap('f')
+  for(const n of picks){
+    await p.evaluate(i=>stage(+i,1),n);await p.waitForTimeout(220)
+    await snap(n)
+  }
+  console.log('last',await p.evaluate(()=>[getState(),world.r.info.render]))
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

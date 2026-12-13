@@ -1,0 +1,16 @@
+{
+  "name": "dumbo-after-us",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "无人之夏 · DUMBO, Brooklyn | a walk through a reclaimed city",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "gallery": "node tools/build.cjs --stage && node tools/postcards.cjs",
+    "review": "node tools/build.cjs --review && node tools/stills.cjs",
+    "test": "npm run build && node tools/continuity.js && node tools/smoke.cjs",
+    "test:tour": "node tools/tour.cjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright-core": "1.66.0" }
+}
